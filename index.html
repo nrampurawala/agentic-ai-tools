@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Building AI in the Open — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blk:#060608; --ink:#0c0c10; --panel:#111116; --card:#16161c;
+  --white:#f0ede8; --muted:rgba(240,237,232,.42); --subtle:rgba(240,237,232,.08);
+  --gold:#c9a84c; --gold2:rgba(201,168,76,.14); --glow:rgba(201,168,76,.22);
+  --teal:#3ecfbd; --teal2:rgba(62,207,189,.12);
+  --red:#e05c50;  --red2:rgba(224,92,80,.11);
+  --blue:#5b9cf6; --blue2:rgba(91,156,246,.11);
+  --violet:#a07cf0; --violet2:rgba(160,124,240,.11);
+  --amber:#e8a23a; --amber2:rgba(232,162,58,.11);
+  --green:#4aba8a; --green2:rgba(74,186,138,.11);
+  --border:rgba(240,237,232,.07);
+  --D:'Cormorant Garamond',Georgia,serif;
+  --S:'DM Sans',system-ui,sans-serif;
+  --M:'JetBrains Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--blk);color:var(--white);font-family:var(--S);font-size:15px;line-height:1.7;overflow-x:hidden}
+::selection{background:var(--gold);color:#000}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--blk)}
+::-webkit-scrollbar-thumb{background:rgba(201,168,76,.3);border-radius:2px}
+
+/* ── progress ── */
+#prog{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--teal));z-index:999;width:0;transition:width .1s}
+
+/* ── nav ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;height:56px;background:rgba(6,6,8,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--M);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.nav-links{display:flex;gap:28px}
+.nav-links a{font-family:var(--M);font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+
+/* ── sections ── */
+.section{max-width:1080px;margin:0 auto;padding:7rem 5vw}
+.section.full{max-width:100%;padding:7rem 5vw}
+
+/* ── section label ── */
+.label{font-family:var(--M);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;display:flex;align-items:center;gap:.8rem}
+.label::before{content:'';width:24px;height:1px;background:var(--gold);display:inline-block}
+.label span{color:var(--muted)}
+
+/* ── headings ── */
+h1{font-family:var(--D);font-size:clamp(3rem,6vw,5rem);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin-bottom:1.2rem}
+h2{font-family:var(--D);font-size:clamp(2rem,4vw,3.2rem);font-weight:700;letter-spacing:-.025em;line-height:1.1;margin-bottom:1rem}
+h3{font-family:var(--D);font-size:1.5rem;font-weight:600;letter-spacing:-.015em;margin-bottom:.6rem}
+em{font-style:italic;color:var(--gold)}
+
+/* ── body text ── */
+.lead{color:var(--muted);font-size:1.05rem;font-weight:300;max-width:58ch;line-height:1.75;margin-bottom:2rem}
+p{color:var(--muted);line-height:1.75;margin-bottom:1rem}
+
+/* ── dividers ── */
+.rule{border:none;height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:0}
+
+/* ── HERO ── */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8rem 5vw 4rem;position:relative;overflow:hidden}
+.hero-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,black,transparent)}
+.hero-glow{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,.07) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-60%);pointer-events:none}
+.hero-inner{position:relative;z-index:1;max-width:1080px;margin:0 auto;width:100%}
+.hero-eyebrow{font-family:var(--M);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);margin-bottom:1.8rem;display:flex;align-items:center;gap:.8rem}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--teal)}
+.hero-sub{font-size:1.1rem;font-weight:300;color:var(--muted);max-width:52ch;margin:1.4rem 0 2.4rem;line-height:1.8}
+.hero-chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:3rem}
+.chip{font-family:var(--M);font-size:.6rem;letter-spacing:.06em;padding:.3rem .8rem;border-radius:3px;background:var(--gold2);border:1px solid rgba(201,168,76,.18);color:var(--gold)}
+.chip.teal{background:var(--teal2);border-color:rgba(62,207,189,.2);color:var(--teal)}
+.chip.blue{background:var(--blue2);border-color:rgba(91,156,246,.2);color:var(--blue)}
+.cta-btn{display:inline-flex;align-items:center;gap:.6rem;background:var(--gold);color:#000;font-family:var(--M);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:.7rem 1.6rem;border-radius:3px;font-weight:500;transition:opacity .2s,transform .2s}
+.cta-btn:hover{opacity:.88;transform:translateY(-1px)}
+
+/* ── PRINCIPLES ── */
+.principles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2rem}
+@media(max-width:700px){.principles-grid{grid-template-columns:1fr}}
+.p-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1.8rem;position:relative;overflow:hidden;transition:border-color .25s,transform .25s}
+.p-card:hover{transform:translateY(-3px)}
+.p-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.p-card:nth-child(1)::before{background:var(--gold)}
+.p-card:nth-child(2)::before{background:var(--teal)}
+.p-card:nth-child(3)::before{background:var(--violet)}
+.p-card:nth-child(1):hover{border-color:rgba(201,168,76,.3)}
+.p-card:nth-child(2):hover{border-color:rgba(62,207,189,.3)}
+.p-card:nth-child(3):hover{border-color:rgba(160,124,240,.3)}
+.p-tag{font-family:var(--M);font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.8rem}
+.p-card:nth-child(1) .p-tag{color:var(--gold)}
+.p-card:nth-child(2) .p-tag{color:var(--teal)}
+.p-card:nth-child(3) .p-tag{color:var(--violet)}
+.p-q{font-family:var(--D);font-size:1.3rem;font-style:italic;margin-bottom:.8rem;color:var(--white)}
+.p-body{font-size:.875rem;color:var(--muted);line-height:1.7}
+
+/* ── TOOL SECTIONS ── */
+.tool-header{display:grid;grid-template-columns:1fr auto;align-items:start;gap:2rem;margin-bottom:2.5rem}
+.tool-badge{font-family:var(--M);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;padding:.35rem .9rem;border-radius:3px}
+.badge-teal{background:var(--teal2);border:1px solid rgba(62,207,189,.2);color:var(--teal)}
+.badge-gold{background:var(--gold2);border:1px solid rgba(201,168,76,.2);color:var(--gold)}
+.badge-violet{background:var(--violet2);border:1px solid rgba(160,124,240,.2);color:var(--violet)}
+.badge-blue{background:var(--blue2);border:1px solid rgba(91,156,246,.2);color:var(--blue)}
+
+/* ── two column layout ── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+@media(max-width:750px){.two-col{grid-template-columns:1fr}}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+@media(max-width:750px){.three-col{grid-template-columns:1fr}}
+
+/* ── feature cards ── */
+.feat-card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:1.4rem;transition:border-color .2s}
+.feat-card:hover{border-color:rgba(240,237,232,.15)}
+.feat-icon{font-size:1.3rem;margin-bottom:.6rem}
+.feat-title{font-family:var(--S);font-weight:600;font-size:.9rem;margin-bottom:.4rem}
+.feat-body{font-size:.83rem;color:var(--muted);line-height:1.65}
+
+/* ── bullet list ── */
+ul.dots{list-style:none}
+ul.dots li{display:flex;gap:.6rem;font-size:.875rem;color:var(--muted);padding:.25rem 0}
+ul.dots li::before{content:'▸';color:var(--gold);font-size:.7rem;flex-shrink:0;margin-top:.3rem}
+
+/* ── persona debate ── */
+.debate-flow{display:grid;gap:.8rem;margin-top:1.4rem}
+.d-row{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:1rem 1.2rem;display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start}
+.d-av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;font-family:var(--M);flex-shrink:0}
+.d-name{font-weight:600;font-size:.82rem;margin-bottom:.2rem}
+.d-quote{font-size:.82rem;color:var(--muted);line-height:1.6}
+
+/* ── consensus block ── */
+.consensus{background:linear-gradient(135deg,rgba(74,186,138,.08),rgba(62,207,189,.05));border:1px solid rgba(74,186,138,.2);border-radius:8px;padding:1.6rem;margin-top:1.4rem}
+.con-label{font-family:var(--M);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--green);margin-bottom:.8rem}
+.con-title{font-family:var(--D);font-size:1.4rem;font-weight:600;margin-bottom:.6rem}
+.con-body{font-size:.875rem;color:var(--muted);line-height:1.7}
+.verdict-rows{display:grid;gap:.5rem;margin-top:1rem}
+.v-row{display:flex;align-items:center;gap:.8rem;font-size:.82rem;padding:.4rem .8rem;background:var(--subtle);border-radius:4px}
+.v-badge{font-family:var(--M);font-size:.58rem;letter-spacing:.08em;padding:.2rem .6rem;border-radius:8px;font-weight:500;flex-shrink:0}
+
+/* ── OASIS model ── */
+.oasis-steps{display:grid;gap:.8rem;margin-top:1.4rem}
+.o-step{display:grid;grid-template-columns:36px 1fr;gap:1rem;align-items:start;padding:1rem;background:var(--card);border:1px solid var(--border);border-radius:6px}
+.o-num{width:32px;height:32px;border-radius:6px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.2);color:var(--gold);font-family:var(--M);font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.o-title{font-weight:600;font-size:.9rem;margin-bottom:.25rem}
+.o-body{font-size:.82rem;color:var(--muted);line-height:1.6}
+
+/* ── scenario cards ── */
+.scenario-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.4rem}
+@media(max-width:750px){.scenario-grid{grid-template-columns:1fr}}
+.sc-card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:1.2rem;transition:border-color .2s,transform .2s}
+.sc-card:hover{border-color:rgba(201,168,76,.25);transform:translateY(-2px)}
+.sc-icon{font-size:1.4rem;margin-bottom:.6rem}
+.sc-title{font-weight:600;font-size:.88rem;margin-bottom:.4rem}
+.sc-personas{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+.sc-persona{font-family:var(--M);font-size:.55rem;letter-spacing:.05em;padding:.2rem .5rem;border-radius:3px;background:var(--gold2);color:var(--gold)}
+
+/* ── RAG architecture ── */
+.arch-wrap{background:var(--ink);border:1px solid var(--border);border-radius:10px;padding:2rem;margin-top:1.6rem;overflow-x:auto}
+.arch-svg{width:100%;min-width:700px;height:auto;display:block}
+
+/* ── compare table ── */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.4rem}
+@media(max-width:650px){.compare{grid-template-columns:1fr}}
+.cmp-card{border-radius:6px;padding:1.4rem}
+.cmp-old{background:rgba(224,92,80,.06);border:1px solid rgba(224,92,80,.15)}
+.cmp-new{background:rgba(62,207,189,.06);border:1px solid rgba(62,207,189,.18)}
+.cmp-head{font-family:var(--M);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.8rem}
+.cmp-old .cmp-head{color:var(--red)}
+.cmp-new .cmp-head{color:var(--teal)}
+.cmp-step{font-size:.82rem;color:var(--muted);padding:.3rem 0;border-bottom:1px solid var(--border);line-height:1.55}
+.cmp-step:last-child{border-bottom:none}
+.cmp-step strong{color:var(--white)}
+
+/* ── connect / footer ── */
+#connect{background:linear-gradient(180deg,var(--blk),var(--ink));padding:8rem 5vw}
+.connect-inner{max-width:700px;margin:0 auto;text-align:center}
+.connect-lede{font-family:var(--D);font-size:clamp(1.6rem,3.5vw,2.6rem);font-style:italic;color:var(--white);line-height:1.3;margin-bottom:1.2rem}
+.connect-body{color:var(--muted);font-size:.95rem;max-width:50ch;margin:0 auto 2.2rem;line-height:1.8}
+.connect-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:.5rem;background:var(--gold);color:#000;font-family:var(--M);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:.75rem 1.8rem;border-radius:3px;font-weight:600;transition:opacity .2s,transform .2s}
+.btn-primary:hover{opacity:.85;transform:translateY(-2px)}
+.btn-ghost{display:inline-flex;align-items:center;gap:.5rem;background:transparent;color:var(--white);font-family:var(--M);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:.75rem 1.8rem;border-radius:3px;border:1px solid var(--border);transition:border-color .2s,transform .2s}
+.btn-ghost:hover{border-color:rgba(240,237,232,.25);transform:translateY(-2px)}
+
+footer{background:var(--ink);border-top:1px solid var(--border);padding:2rem 5vw;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.foot-mark{font-family:var(--M);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.foot-series{font-family:var(--M);font-size:.58rem;letter-spacing:.1em;color:var(--gold)}
+
+/* ── animations ── */
+.fade-up{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.fade-up.in{opacity:1;transform:translateY(0)}
+
+/* ── section bg accents ── */
+.bg-teal{background:linear-gradient(180deg,var(--blk),rgba(62,207,189,.025),var(--blk))}
+.bg-gold{background:linear-gradient(180deg,var(--blk),rgba(201,168,76,.03),var(--blk))}
+.bg-violet{background:linear-gradient(180deg,var(--blk),rgba(160,124,240,.03),var(--blk))}
+.bg-blue{background:linear-gradient(180deg,var(--blk),rgba(91,156,246,.025),var(--blk))}
+</style>
+</head>
+<body>
+
+<div id="prog"></div>
+
+<nav>
+  <div class="nav-logo">Building AI in the Open</div>
+  <div class="nav-links">
+    <a href="#principles">Principles</a>
+    <a href="#pr-review">PR Review</a>
+    <a href="#feature-debater">Feature Debater</a>
+    <a href="#oasis">OASIS</a>
+    <a href="#rag">RAG Curator</a>
+    <a href="#connect">Connect</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════
+  HERO
+═══════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Building AI in the Open</div>
+    <h1>You stop being reactive.<br><em>You become the one<br>who already thought of it.</em></h1>
+    <p class="hero-sub">A decade in product engineering — fintech, enterprise, regulated industries. These are the AI tools I built to change how my team works, one problem at a time.</p>
+    <div class="hero-chips">
+      <span class="chip">Multi-Agent Systems</span>
+      <span class="chip">Context Engineering</span>
+      <span class="chip teal">Deloitte</span>
+      <span class="chip teal">GCP · Vertex AI</span>
+      <span class="chip blue">Anthropic · Claude</span>
+      <span class="chip blue">Open Source</span>
+    </div>
+    <a href="#connect" class="cta-btn">Let's build something together →</a>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ═══════════════════════════════════════
+  PRINCIPLES — 1 slide
+═══════════════════════════════════════ -->
+<section id="principles" class="section fade-up">
+  <div class="label"><span>00 /</span> How I build</div>
+  <h2>Three questions.<br>Every decision. <em>No exceptions.</em></h2>
+  <p class="lead">Borrowed from a decade of shipping in regulated, high-stakes environments. Whether it's a payment gateway or an AI agent — these gates don't move.</p>
+  <div class="principles-grid">
+    <div class="p-card">
+      <div class="p-tag">Product-Market Fit</div>
+      <div class="p-q">"Does this close a real gap in how engineers work today?"</div>
+      <p class="p-body">Not a gap I invented. A gap that slows a real team down every single sprint. If I can't name the person who has this problem, I don't build it.</p>
+    </div>
+    <div class="p-card">
+      <div class="p-tag">Go-to-Market</div>
+      <div class="p-q">"Will one engineer find it, use it daily, and tell the team?"</div>
+      <p class="p-body">Viral within a team is the only GTM motion that works for developer tools. If it needs a demo to land, the friction is in the product, not the pitch.</p>
+    </div>
+    <div class="p-card">
+      <div class="p-tag">Price-Performance</div>
+      <div class="p-q">"Does it pay for itself in dev time this sprint?"</div>
+      <p class="p-body">Under $50 infra cost. Measurable hours saved. If I can't show that equation on a napkin, the tool isn't ready. Startup pace, enterprise accountability.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ═══════════════════════════════════════
+  PR REVIEW — 2 slides
+═══════════════════════════════════════ -->
+<section id="pr-review" class="section bg-teal fade-up">
+  <div class="label"><span>01 /</span> Tool One</div>
+  <div class="tool-header">
+    <div>
+      <h2>PR Review Agent</h2>
+      <p class="lead">Four expert perspectives. One PR comment. Under 60 seconds. The fourth PR of the day gets the same rigour as the first.</p>
+    </div>
+    <span class="tool-badge badge-teal">Live</span>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <h3>The Problem</h3>
+      <p style="color:var(--muted);font-size:.9rem;margin-bottom:1.2rem">A tired reviewer at the end of the day catches one issue. Maybe. Security thinks about injection. The architect thinks about patterns. QA thinks about edge cases. The PM thinks about scope. These are four different mental models — and no single human holds all four simultaneously, every time.</p>
+      <ul class="dots">
+        <li>N+1 query patterns missed in routine reviews</li>
+        <li>Auth tokens leaking via console.log in staging</li>
+        <li>API contract breaks shipping without PM sign-off</li>
+        <li>Test coverage gaps invisible to the reviewer who wrote the code</li>
+      </ul>
+    </div>
+    <div>
+      <h3>The Four Personas</h3>
+      <div style="display:grid;gap:.7rem;margin-top:.5rem">
+        <div class="feat-card">
+          <div style="display:flex;gap:.7rem;align-items:start">
+            <div class="d-av" style="background:rgba(224,92,80,.15);color:var(--red)">Sec</div>
+            <div>
+              <div class="feat-title" style="color:var(--red)">Security Auditor</div>
+              <div class="feat-body">OWASP Top 10, injection, auth bypass, secrets in code, dangerous dependencies</div>
+            </div>
+          </div>
+        </div>
+        <div class="feat-card">
+          <div style="display:flex;gap:.7rem;align-items:start">
+            <div class="d-av" style="background:rgba(62,207,189,.12);color:var(--teal)">Eng</div>
+            <div>
+              <div class="feat-title" style="color:var(--teal)">Architecture Critic</div>
+              <div class="feat-body">Code quality, performance, N+1 patterns, maintainability, API contracts</div>
+            </div>
+          </div>
+        </div>
+        <div class="feat-card">
+          <div style="display:flex;gap:.7rem;align-items:start">
+            <div class="d-av" style="background:rgba(232,162,58,.12);color:var(--amber)">QA</div>
+            <div>
+              <div class="feat-title" style="color:var(--amber)">QA Engineer</div>
+              <div class="feat-body">Edge cases, boundary conditions, regression risk, missing test assertions</div>
+            </div>
+          </div>
+        </div>
+        <div class="feat-card">
+          <div style="display:flex;gap:.7rem;align-items:start">
+            <div class="d-av" style="background:rgba(160,124,240,.12);color:var(--violet)">PM</div>
+            <div>
+              <div class="feat-title" style="color:var(--violet)">Product Manager</div>
+              <div class="feat-body">Scope creep, feature intent alignment, user impact, release readiness</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- slide 2: how it works + metrics -->
+  <div style="margin-top:3rem;padding-top:3rem;border-top:1px solid var(--border)">
+    <h3 style="margin-bottom:1.2rem">How it works — .NET 8 → .NET 10 upgrade example</h3>
+    <div class="three-col">
+      <div class="feat-card">
+        <div class="feat-icon">🔍</div>
+        <div class="feat-title">Git Context Builder</div>
+        <div class="feat-body">Reads branch diff vs main, commit messages, changed files, detects language stack — all via GitPython. No manual input.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">⚡</div>
+        <div class="feat-title">Parallel Agent Run</div>
+        <div class="feat-body">All four personas analyse simultaneously build on single agent workflow pattern, talking to an LLM. Each brings a different mental model.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📋</div>
+        <div class="feat-title">Structured Output</div>
+        <div class="feat-body">Single PR comment with severity ratings, specific line callouts, and a go/no-go confidence score. One comment, total coverage.</div>
+      </div>
+    </div>
+    <div style="margin-top:1.4rem;display:flex;gap:2rem;flex-wrap:wrap">
+      <div style="font-family:var(--M);font-size:.72rem"><span style="color:var(--teal);font-size:1.4rem;font-weight:700;display:block">~60s</span>end-to-end review time</div>
+      <div style="font-family:var(--M);font-size:.72rem"><span style="color:var(--gold);font-size:1.4rem;font-weight:700;display:block">$0.02</span>per review (Gemini Flash)</div>
+      <div style="font-family:var(--M);font-size:.72rem"><span style="color:var(--violet);font-size:1.4rem;font-weight:700;display:block">4×</span>perspectives in one pass</div>
+      <div style="font-family:var(--M);font-size:.72rem"><span style="color:var(--green);font-size:1.4rem;font-weight:700;display:block">0</span>reviewer fatigue</div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ═══════════════════════════════════════
+  FEATURE DEBATER — 2 slides
+═══════════════════════════════════════ -->
+<section id="feature-debater" class="section bg-gold fade-up">
+  <div class="label"><span>02 /</span> Tool Two</div>
+  <div class="tool-header">
+    <div>
+      <h2>Feature Debater</h2>
+      <p class="lead">You type <code style="font-family:var(--M);font-size:.82rem;color:var(--teal);background:var(--teal2);padding:.1rem .4rem;border-radius:3px">/debate</code> in Slack (Teams integration in progress). Four AI agents argue your feature from every angle. You walk into the meeting already knowing possible questions.</p>
+    </div>
+    <span class="tool-badge badge-gold">Slack Bot</span>
+  </div>
+
+  <!-- The debate structure -->
+  <div class="two-col">
+    <div>
+      <h3>The Motion</h3>
+      <div style="background:rgba(91,156,246,.08);border:1px solid rgba(91,156,246,.18);border-radius:6px;padding:1.2rem;margin:.8rem 0 1.2rem;font-family:var(--M);font-size:.82rem;color:var(--blue)">
+        "We should add AI-powered search to our client-facing product site in the next sprint."
+      </div>
+      <p style="color:var(--muted);font-size:.88rem;margin-bottom:1rem">Every product team has had this exact debate. Competitive pressure from the PM. Latency concerns from engineering. Data exposure risk from security. Test coverage gaps from QA. Usually the loudest voice wins.</p>
+      <p style="color:var(--muted);font-size:.88rem">Feature Debater runs the debate <em>before</em> the meeting — structured, parallel, and without politics.</p>
+    </div>
+    <div>
+      <h3>The Debate Structure</h3>
+      <div style="display:grid;gap:.6rem;margin-top:.5rem">
+        <div style="background:var(--card);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:6px;padding:.8rem 1rem">
+          <div style="font-family:var(--M);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem">📝 Opening Statements</div>
+          <div style="font-size:.82rem;color:var(--muted)">Each agent makes their initial position in one sharp, expert line</div>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:6px;padding:.8rem 1rem">
+          <div style="font-family:var(--M);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--amber);margin-bottom:.3rem">⚔️ Cross Examination</div>
+          <div style="font-size:.82rem;color:var(--muted)">Agents challenge each other directly — Security → PM, QA → Eng, real pushback</div>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--border);border-left:3px solid var(--violet);border-radius:6px;padding:.8rem 1rem">
+          <div style="font-family:var(--M);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--violet);margin-bottom:.3rem">🎯 Final Positions</div>
+          <div style="font-size:.82rem;color:var(--muted)">Each agent states their revised stance after hearing the counter-arguments</div>
+        </div>
+        <div style="background:linear-gradient(135deg,rgba(74,186,138,.1),rgba(62,207,189,.06));border:1px solid rgba(74,186,138,.25);border-radius:6px;padding:.8rem 1rem">
+          <div style="font-family:var(--M);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:.3rem">🏆 Final Consensus</div>
+          <div style="font-size:.82rem;color:var(--muted)">Structured verdict with vote count, conditions, and recommended next step</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- slide 2: consensus output -->
+  <div style="margin-top:3rem;padding-top:3rem;border-top:1px solid var(--border)">
+    <h3 style="margin-bottom:1.2rem">Example output — AI Search motion</h3>
+    <div class="consensus">
+      <div class="con-label">🏆 Final Consensus — 3–1 vote</div>
+      <div class="con-title">SHIP WITH CONDITIONS</div>
+      <div class="con-body">Launch to 10% traffic · Scope to public fields only · Run security audit in parallel · Build semantic test suite before full rollout</div>
+      <div class="verdict-rows">
+        <div class="v-row">
+          <div class="d-av" style="width:28px;height:28px;background:rgba(224,92,80,.15);color:var(--red);font-size:.6rem">Sec</div>
+          <span style="font-weight:600;color:var(--red);font-size:.82rem;min-width:90px">Security</span>
+          <span style="font-size:.82rem;color:var(--muted);flex:1">Scope to public fields + 2-week targeted audit before full rollout</span>
+          <span class="v-badge" style="background:rgba(232,162,58,.15);color:var(--amber)">COND</span>
+        </div>
+        <div class="v-row">
+          <div class="d-av" style="width:28px;height:28px;background:rgba(62,207,189,.12);color:var(--teal);font-size:.6rem">Eng</div>
+          <span style="font-weight:600;color:var(--teal);font-size:.82rem;min-width:90px">Senior Eng</span>
+          <span style="font-size:.82rem;color:var(--muted);flex:1">Redis cache + rate limiting · 35ms latency acceptable · ready to build</span>
+          <span class="v-badge" style="background:rgba(74,186,138,.15);color:var(--green)">SHIP</span>
+        </div>
+        <div class="v-row">
+          <div class="d-av" style="width:28px;height:28px;background:rgba(232,162,58,.12);color:var(--amber);font-size:.6rem">QA</div>
+          <span style="font-weight:600;color:var(--amber);font-size:.82rem;min-width:90px">QA Engineer</span>
+          <span style="font-size:.82rem;color:var(--muted);flex:1">Non-deterministic outputs need a semantic test framework first</span>
+          <span class="v-badge" style="background:rgba(224,92,80,.15);color:var(--red)">HOLD</span>
+        </div>
+        <div class="v-row">
+          <div class="d-av" style="width:28px;height:28px;background:rgba(160,124,240,.12);color:var(--violet);font-size:.6rem">PM</div>
+          <span style="font-weight:600;color:var(--violet);font-size:.82rem;min-width:90px">Product</span>
+          <span style="font-size:.82rem;color:var(--muted);flex:1">Phased 10% rollout beats competitors · iterate fast on real signal</span>
+          <span class="v-badge" style="background:rgba(74,186,138,.15);color:var(--green)">SHIP</span>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:1rem;background:rgba(91,156,246,.08);border:1px solid rgba(91,156,246,.15);border-radius:6px;padding:.8rem 1.2rem;font-size:.85rem;color:var(--blue)">
+      💡 <strong>Recommended next step:</strong> Ship to 10% traffic · Security + QA work in parallel · full rollout at week 3.
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ═══════════════════════════════════════
+  OASIS — 3 slides
+═══════════════════════════════════════ -->
+<section id="oasis" class="section bg-violet fade-up">
+  <div class="label"><span>03 /</span> Tool Three</div>
+  <div class="tool-header">
+    <div>
+      <h2>OASIS</h2>
+      <p class="lead">Orchestrated Agent Simulation for Intelligent Scenarios. Experience the crisis before it's real — so you know exactly what to say when it is.</p>
+    </div>
+    <span class="tool-badge badge-violet">Simulation</span>
+  </div>
+
+  <!-- slide 1: what is OASIS -->
+  <div class="two-col">
+    <div>
+      <h3>The Origin</h3>
+      <p style="color:var(--muted);font-size:.88rem;margin-bottom:1rem">Vercel AI got attacked. Watching them respond in real time — I kept thinking: how did they react at first? Who had authority? How did they prioiritze? That's not improvised. That's rehearsed.</p>
+      <p style="color:var(--muted);font-size:.88rem;margin-bottom:1rem">I applied the same model to a real platform modernisation project — delivery platform, legacy-to-cloud migration. We needed to simulate how the organisation would respond to failure scenarios <em>before</em> go-live.</p>
+      <p style="color:var(--muted);font-size:.88rem">OASIS reads a scenario, assembles the right cast of AI agents, and runs the room.</p>
+    </div>
+    <div>
+      <h3>The Framework</h3>
+      <div class="oasis-steps">
+        <div class="o-step">
+          <div class="o-num">01</div>
+          <div><div class="o-title">Scenario Ingestion</div><div class="o-body">Reads the crisis — ransomware, regulatory investigation, product failure, compliance crunch. Parses who needs to be in the room.</div></div>
+        </div>
+        <div class="o-step">
+          <div class="o-num">02</div>
+          <div><div class="o-title">Dynamic Persona Spawn</div><div class="o-body">Every scenario carries its own implied cast. OASIS reads it and assembles them — CTO, Legal, Comms, CISO, Product — with weighted authority.</div></div>
+        </div>
+        <div class="o-step">
+          <div class="o-num">03</div>
+          <div><div class="o-title">Emergent Conversation</div><div class="o-body">Agents don't follow a script. They respond to each other. Disagreements surface. The right person eventually leads. The room resolves.</div></div>
+        </div>
+        <div class="o-step">
+          <div class="o-num">04</div>
+          <div><div class="o-title">Synthesis + Replay</div><div class="o-body">Full transcript, decision timeline, who said what and when. Replayable. Shareable. Usable as a brief before the real thing.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- slide 2: scenarios -->
+  <div style="margin-top:3rem;padding-top:3rem;border-top:1px solid var(--border)">
+    <h3 style="margin-bottom:.4rem">Scenarios the system can run</h3>
+    <p style="color:var(--muted);font-size:.85rem;margin-bottom:1.2rem">Each scenario spawns a different cast automatically — no manual persona configuration required.</p>
+    <div class="scenario-grid">
+      <div class="sc-card">
+        <div class="sc-icon">🔐</div>
+        <div class="sc-title">Ransomware Response</div>
+        <div style="font-size:.8rem;color:var(--muted)">Systems encrypted 3am. Who speaks to clients? Who calls the regulator? Who decides the ransom?</div>
+        <div class="sc-personas"><span class="sc-persona">CISO</span><span class="sc-persona">CEO</span><span class="sc-persona">Legal</span><span class="sc-persona">Comms</span></div>
+      </div>
+      <div class="sc-card">
+        <div class="sc-icon">⚖️</div>
+        <div class="sc-title">Regulatory Investigation</div>
+        <div style="font-size:.8rem;color:var(--muted)">FCA notice arrived. You have 48 hours. What do you say, what do you withhold, who leads?</div>
+        <div class="sc-personas"><span class="sc-persona">Legal</span><span class="sc-persona">CFO</span><span class="sc-persona">Compliance</span><span class="sc-persona">MD</span></div>
+      </div>
+      <div class="sc-card">
+        <div class="sc-icon">🔥</div>
+        <div class="sc-title">Product Failure (Viral)</div>
+        <div style="font-size:.8rem;color:var(--muted)">A bug hit 10,000 users. It's on Twitter. The CEO is being tagged. Clock is running.</div>
+        <div class="sc-personas"><span class="sc-persona">CTO</span><span class="sc-persona">Product</span><span class="sc-persona">Comms</span><span class="sc-persona">Support</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- slide 3: applied to real project -->
+  <div style="margin-top:3rem;padding-top:3rem;border-top:1px solid var(--border)">
+    <h3 style="margin-bottom:.5rem">Applied to a real modernisation project</h3>
+    <p style="color:var(--muted);font-size:.88rem;margin-bottom:1.4rem">Platform modernisation for a delivery company — legacy-to-cloud migration, mainframe retirement, event-driven re-architecture. We needed to know how the organisation would respond to failure <em>before</em> go-live, not after.</p>
+    <div class="three-col">
+      <div class="feat-card">
+        <div class="feat-icon">🗺️</div>
+        <div class="feat-title">Ontology Mapping</div>
+        <div class="feat-body">Defined all domain entities, relationships, and business rules before any code was written. The map came first.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🕸️</div>
+        <div class="feat-title">Graph DB Construction</div>
+        <div class="feat-body">All entities and their relationships loaded into a graph database — queryable by agents in natural language.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🤖</div>
+        <div class="feat-title">Simulation + Report</div>
+        <div class="feat-body">Agents ran failure scenarios. Generated a full report and a chat interface to interrogate the simulation results.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ═══════════════════════════════════════
+  RAG CURATOR — 2 slides
+═══════════════════════════════════════ -->
+<section id="rag" class="section bg-blue fade-up">
+  <div class="label"><span>04 /</span> Tool Four</div>
+  <div class="tool-header">
+    <div>
+      <h2>The RAG Curator</h2>
+      <p class="lead">The backbone of every future tool I build. Not a pipeline — a structured intelligence layer. Context is the product.</p>
+    </div>
+    <span class="tool-badge badge-blue">In Progress</span>
+  </div>
+
+  <!-- slide 1: the story + why richer -->
+  <div class="two-col">
+    <div>
+      <h3>The Origin</h3>
+      <p style="color:var(--muted);font-size:.88rem;margin-bottom:1rem">A customer wants -- Next-gen stack — SPA, serverless, event-driven, mainframe retirement. The architecture work was well-defined. The context was not.</p>
+      <p style="color:var(--muted);font-size:.88rem;margin-bottom:1rem">Domains lived in the heads of SMEs. Architecture diagrams were out of date. Business logic was buried in git commits and stored procedures. Confluence blobs that nobody read. COBOL specs from 1998.</p>
+      <p style="color:var(--muted);font-size:.88rem">What if we deploy AI agents one week before the work started — not to build anything, but to build the <em>context</em> everything else would depend on.</p>
+    </div>
+    <div>
+      <h3>Why richer than standard RAG</h3>
+      <div class="compare">
+        <div class="cmp-card cmp-old">
+          <div class="cmp-head">Standard RAG</div>
+          <div class="cmp-step">Split document every N tokens. Boundary is arbitrary.</div>
+          <div class="cmp-step">Embed chunks as vectors. No metadata beyond filename.</div>
+          <div class="cmp-step">Return top-k results. Hope the answer is in there.</div>
+          <div class="cmp-step">No sense of whether a fact is current or contradicted.</div>
+        </div>
+        <div class="cmp-card cmp-new">
+          <div class="cmp-head">RAG Curator</div>
+          <div class="cmp-step"><strong>Source classification</strong> — what kind of knowledge before touching the text</div>
+          <div class="cmp-step"><strong>Semantic segmentation</strong> — split on domain concept boundaries, not token count</div>
+          <div class="cmp-step"><strong>Entity extraction</strong> — every system, field, concept typed and given a graph identity</div>
+          <div class="cmp-step"><strong>Conflict flagging</strong> — contradictions surfaced, not silently overwritten</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- slide 2: architecture diagram -->
+  <div style="margin-top:3rem;padding-top:3rem;border-top:1px solid var(--border)">
+    <h3 style="margin-bottom:.5rem">Pipeline Architecture</h3>
+    <p style="color:var(--muted);font-size:.85rem;margin-bottom:1rem">Six source types. One curator agent. Four enrichment stages. Three output formats — structured docs, vector embeddings, and a graph DB ready for agent multi-hop reasoning.</p>
+    <div class="arch-wrap">
+      <svg class="arch-svg" viewBox="0 0 1020 580" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr" markerWidth="6" markerHeight="4" refX="5" refY="2" orient="auto"><polygon points="0 0,6 2,0 4" fill="rgba(201,168,76,.55)"/></marker>
+          <marker id="arr-t" markerWidth="6" markerHeight="4" refX="5" refY="2" orient="auto"><polygon points="0 0,6 2,0 4" fill="rgba(62,207,189,.55)"/></marker>
+          <marker id="arr-v" markerWidth="6" markerHeight="4" refX="5" refY="2" orient="auto"><polygon points="0 0,6 2,0 4" fill="rgba(160,124,240,.55)"/></marker>
+          <filter id="gl"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+
+        <!-- Layer labels -->
+        <text x="14" y="42" font-family="JetBrains Mono,monospace" font-size="8.5" fill="rgba(240,237,232,.22)" letter-spacing="2">SOURCES</text>
+        <text x="14" y="212" font-family="JetBrains Mono,monospace" font-size="8.5" fill="rgba(240,237,232,.22)" letter-spacing="2">CURATOR AGENT</text>
+        <text x="14" y="382" font-family="JetBrains Mono,monospace" font-size="8.5" fill="rgba(240,237,232,.22)" letter-spacing="2">ENRICHMENT</text>
+        <text x="14" y="532" font-family="JetBrains Mono,monospace" font-size="8.5" fill="rgba(240,237,232,.22)" letter-spacing="2">OUTPUTS</text>
+
+        <!-- Horizontal separators -->
+        <line x1="105" y1="55" x2="1010" y2="55" stroke="rgba(240,237,232,.05)" stroke-width="1"/>
+        <line x1="105" y1="225" x2="1010" y2="225" stroke="rgba(240,237,232,.05)" stroke-width="1"/>
+        <line x1="105" y1="395" x2="1010" y2="395" stroke="rgba(240,237,232,.05)" stroke-width="1"/>
+        <line x1="105" y1="545" x2="1010" y2="545" stroke="rgba(240,237,232,.05)" stroke-width="1"/>
+
+        <!-- ── SOURCE NODES ── -->
+        <!-- Git Repos -->
+        <rect x="110" y="60" width="120" height="48" rx="6" fill="rgba(224,92,80,.12)" stroke="rgba(224,92,80,.35)" stroke-width="1"/>
+        <text x="170" y="80" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#e05c50">⟨/⟩ Git Repos</text>
+        <text x="170" y="96" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="rgba(224,92,80,.65)">Code + commits</text>
+
+        <!-- DB Procedures -->
+        <rect x="250" y="60" width="128" height="48" rx="6" fill="rgba(232,162,58,.1)" stroke="rgba(232,162,58,.3)" stroke-width="1"/>
+        <text x="314" y="80" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#e8a23a">⬡ DB Procs</text>
+        <text x="314" y="96" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="rgba(232,162,58,.65)">ETL + stored logic</text>
+
+        <!-- Confluence -->
+        <rect x="398" y="60" width="128" height="48" rx="6" fill="rgba(91,156,246,.1)" stroke="rgba(91,156,246,.3)" stroke-width="1"/>
+        <text x="462" y="80" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5b9cf6">⊞ Confluence</text>
+        <text x="462" y="96" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="rgba(91,156,246,.65)">Unstructured blobs</text>
+
+        <!-- Architecture Docs -->
+        <rect x="546" y="60" width="128" height="48" rx="6" fill="rgba(160,124,240,.1)" stroke="rgba(160,124,240,.3)" stroke-width="1"/>
+        <text x="610" y="80" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#a07cf0">◈ Arch Diagrams</text>
+        <text x="610" y="96" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="rgba(160,124,240,.65)">Images + Visio</text>
+
+        <!-- SME Knowledge -->
+        <rect x="694" y="60" width="128" height="48" rx="6" fill="rgba(62,207,189,.1)" stroke="rgba(62,207,189,.3)" stroke-width="1"/>
+        <text x="758" y="80" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#3ecfbd">◎ SME Knowledge</text>
+        <text x="758" y="96" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="rgba(62,207,189,.65)">Interviews + notes</text>
+
+        <!-- COBOL Specs -->
+        <rect x="842" y="60" width="128" height="48" rx="6" fill="rgba(201,168,76,.1)" stroke="rgba(201,168,76,.3)" stroke-width="1"/>
+        <text x="906" y="80" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#c9a84c">⚙ COBOL Specs</text>
+        <text x="906" y="96" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="rgba(201,168,76,.65)">Legacy mainframe</text>
+
+        <!-- Arrows Sources → Curator -->
+        <line x1="170" y1="108" x2="510" y2="228" stroke="rgba(224,92,80,.3)" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+        <line x1="314" y1="108" x2="510" y2="228" stroke="rgba(232,162,58,.3)" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+        <line x1="462" y1="108" x2="510" y2="228" stroke="rgba(91,156,246,.3)" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+        <line x1="610" y1="108" x2="510" y2="228" stroke="rgba(160,124,240,.3)" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+        <line x1="758" y1="108" x2="510" y2="228" stroke="rgba(62,207,189,.3)" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+        <line x1="906" y1="108" x2="510" y2="228" stroke="rgba(201,168,76,.3)" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+
+        <!-- ── CURATOR AGENT (central) ── -->
+        <rect x="240" y="230" width="540" height="130" rx="8" fill="rgba(201,168,76,.06)" stroke="rgba(201,168,76,.3)" stroke-width="1.5" filter="url(#gl)"/>
+        <text x="510" y="254" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#c9a84c" letter-spacing="1">RAG CURATOR AGENT</text>
+        <!-- Internal process pills -->
+        <rect x="258" y="262" width="108" height="26" rx="13" fill="rgba(201,168,76,.1)" stroke="rgba(201,168,76,.25)" stroke-width="1"/>
+        <text x="312" y="279" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" fill="#c9a84c">Source Classify</text>
+        <rect x="378" y="262" width="108" height="26" rx="13" fill="rgba(201,168,76,.1)" stroke="rgba(201,168,76,.25)" stroke-width="1"/>
+        <text x="432" y="279" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" fill="#c9a84c">Entity Extract</text>
+        <rect x="498" y="262" width="108" height="26" rx="13" fill="rgba(201,168,76,.1)" stroke="rgba(201,168,76,.25)" stroke-width="1"/>
+        <text x="552" y="279" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" fill="#c9a84c">Relation Infer</text>
+        <rect x="618" y="262" width="108" height="26" rx="13" fill="rgba(201,168,76,.1)" stroke="rgba(201,168,76,.25)" stroke-width="1"/>
+        <text x="672" y="279" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" fill="#c9a84c">Temporal Tag</text>
+        <rect x="318" y="298" width="128" height="26" rx="13" fill="rgba(201,168,76,.1)" stroke="rgba(201,168,76,.25)" stroke-width="1"/>
+        <text x="382" y="315" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" fill="#c9a84c">Conflict Resolve</text>
+        <rect x="458" y="298" width="108" height="26" rx="13" fill="rgba(201,168,76,.1)" stroke="rgba(201,168,76,.25)" stroke-width="1"/>
+        <text x="512" y="315" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8.5" fill="#c9a84c">Domain Map</text>
+
+        <!-- Arrows Curator → Enrichment -->
+        <line x1="340" y1="360" x2="200" y2="398" stroke="rgba(62,207,189,.35)" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr-t)"/>
+        <line x1="460" y1="360" x2="430" y2="398" stroke="rgba(62,207,189,.35)" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr-t)"/>
+        <line x1="560" y1="360" x2="660" y2="398" stroke="rgba(62,207,189,.35)" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr-t)"/>
+        <line x1="680" y1="360" x2="880" y2="398" stroke="rgba(62,207,189,.35)" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr-t)"/>
+
+        <!-- ── ENRICHMENT LAYER ── -->
+        <rect x="120" y="400" width="155" height="44" rx="6" fill="rgba(62,207,189,.08)" stroke="rgba(62,207,189,.25)" stroke-width="1"/>
+        <text x="197" y="420" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#3ecfbd">Semantic Segment</text>
+        <text x="197" y="434" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7.5" fill="rgba(62,207,189,.6)">domain boundary split</text>
+
+        <rect x="290" y="400" width="155" height="44" rx="6" fill="rgba(62,207,189,.08)" stroke="rgba(62,207,189,.25)" stroke-width="1"/>
+        <text x="367" y="420" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#3ecfbd">Entity Tagging</text>
+        <text x="367" y="434" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7.5" fill="rgba(62,207,189,.6)">typed identity per concept</text>
+
+        <rect x="560" y="400" width="155" height="44" rx="6" fill="rgba(62,207,189,.08)" stroke="rgba(62,207,189,.25)" stroke-width="1"/>
+        <text x="637" y="420" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#3ecfbd">Relation Map</text>
+        <text x="637" y="434" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7.5" fill="rgba(62,207,189,.6)">CALLS · OWNS · DEPRECATED</text>
+
+        <rect x="730" y="400" width="155" height="44" rx="6" fill="rgba(62,207,189,.08)" stroke="rgba(62,207,189,.25)" stroke-width="1"/>
+        <text x="807" y="420" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#3ecfbd">Conflict Flags</text>
+        <text x="807" y="434" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7.5" fill="rgba(62,207,189,.6)">no silent overwrites</text>
+
+        <!-- Arrows Enrichment → Output -->
+        <line x1="197" y1="444" x2="197" y2="548" stroke="rgba(160,124,240,.3)" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr-v)"/>
+        <line x1="510" y1="444" x2="510" y2="548" stroke="rgba(160,124,240,.3)" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr-v)"/>
+        <line x1="807" y1="444" x2="807" y2="548" stroke="rgba(160,124,240,.3)" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arr-v)"/>
+
+        <!-- ── OUTPUT LAYER ── -->
+        <rect x="110" y="550" width="175" height="22" rx="4" fill="rgba(160,124,240,.1)" stroke="rgba(160,124,240,.3)" stroke-width="1"/>
+        <text x="197" y="565" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#a07cf0">Structured Doc Set</text>
+
+        <rect x="418" y="550" width="185" height="22" rx="4" fill="rgba(160,124,240,.1)" stroke="rgba(160,124,240,.3)" stroke-width="1"/>
+        <text x="510" y="565" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#a07cf0">Knowledge Graph (Neo4j)</text>
+
+        <rect x="718" y="550" width="178" height="22" rx="4" fill="rgba(160,124,240,.1)" stroke="rgba(160,124,240,.3)" stroke-width="1"/>
+        <text x="807" y="565" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#a07cf0">Agent-Ready Context</text>
+      </svg>
+    </div>
+    <p style="font-family:var(--M);font-size:.68rem;color:var(--muted);text-align:center;margin-top:.8rem;letter-spacing:.05em">
+      "Regular RAG retrieves. This pipeline reasons about what to retrieve, why it's relevant, and how confident to be."
+    </p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ═══════════════════════════════════════
+  CONNECT
+═══════════════════════════════════════ -->
+<section id="connect">
+  <div class="connect-inner">
+    <div class="label" style="justify-content:center"><span>05 /</span> Let's build something</div>
+    <div class="connect-lede">If you have an engagement where any of this could apply — I'd love to hear about it.</div>
+    <p class="connect-body">I build at the intersection of agentic AI and production engineering — regulated industries, enterprise workflows, SDLC tooling. If your client engagement has a problem that looks like these, let's talk.</p>
+    <div class="connect-btns">
+      <a href="mailto:?subject=Building AI in the Open — Let's connect" class="btn-primary">📧 Reach out via email</a>
+      <a href="https://www.linkedin.com/in/nooruddin-rampurawala/ target="_blank" class="btn-ghost">Connect on LinkedIn →</a>
+    </div>
+    
+  </div>
+</section>
+
+<footer>
+  <div class="foot-mark">Building AI in the Open — 2026</div>
+  <div class="foot-series">Series: PR Review · Feature Debater · OASIS · RAG Curator</div>
+
+</footer>
+
+<script>
+// Progress bar
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const pct=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100;
+  document.getElementById('prog').style.width=pct+'%';
+});
+
+// Fade-up observer
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});
+},{threshold:.08});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
